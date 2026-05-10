@@ -3,33 +3,177 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-project</title>
+    <title>Zesty — Food Delivery</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="wrap">
-      <header class="header">
-        <div class="badge">Website</div>
-        <h1>It works.</h1>
-        <p class="sub">
-          This is a tiny static site (HTML + CSS + JS) served locally with Python.
-        </p>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <a class="brand" href="#" aria-label="Zesty home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__text">Zesty</span>
+          </a>
+
+          <div class="location">
+            <span class="location__label">Deliver to</span>
+            <button id="locationBtn" class="location__value" type="button">
+              Indiranagar, Bengaluru
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+
+          <div class="topbar__spacer"></div>
+
+          <button id="themeBtn" class="iconbtn" type="button" aria-label="Toggle theme">
+            <span class="iconbtn__icon" aria-hidden="true">◐</span>
+          </button>
+          <button id="cartBtn" class="pillbtn" type="button">
+            Cart
+            <span id="cartCount" class="pillbtn__badge" aria-label="Items in cart">0</span>
+          </button>
+        </div>
       </header>
 
-      <section class="card">
-        <h2>Counter demo</h2>
-        <p id="countText" class="count">Count: 0</p>
-        <div class="row">
-          <button id="decBtn" class="btn" type="button">-1</button>
-          <button id="incBtn" class="btn primary" type="button">+1</button>
-          <button id="resetBtn" class="btn ghost" type="button">Reset</button>
-        </div>
-      </section>
+      <main class="page">
+        <section class="hero">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <div class="badge">Delivery</div>
+              <h1 class="hero__title">Cravings, delivered fast.</h1>
+              <p class="hero__sub">
+                Search restaurants, filter by ratings, and add dishes to your cart — all on a
+                single page.
+              </p>
 
-      <footer class="footer">
-        <span>Files: <code>index.html</code>, <code>styles.css</code>, <code>script.js</code></span>
-      </footer>
-    </main>
+              <form id="searchForm" class="search" role="search" autocomplete="off">
+                <div class="search__field">
+                  <span class="search__icon" aria-hidden="true">⌕</span>
+                  <input
+                    id="searchInput"
+                    class="search__input"
+                    type="search"
+                    placeholder="Search for restaurants or dishes…"
+                    aria-label="Search restaurants or dishes"
+                  />
+                  <button id="clearSearchBtn" class="search__clear" type="button" aria-label="Clear search">
+                    ✕
+                  </button>
+                </div>
+                <button class="btn primary" type="submit">Search</button>
+              </form>
+            </div>
+
+            <div class="hero__panel" aria-hidden="true">
+              <div class="hero__tile hero__tile--1"></div>
+              <div class="hero__tile hero__tile--2"></div>
+              <div class="hero__tile hero__tile--3"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="content__left">
+            <section class="section">
+              <div class="section__head">
+                <h2 class="section__title">Quick picks</h2>
+                <p class="section__meta" id="resultsMeta">Showing restaurants near you</p>
+              </div>
+
+              <div id="categories" class="chips" aria-label="Categories"></div>
+            </section>
+
+            <section class="section">
+              <div class="filters" aria-label="Filters">
+                <button id="filterRatingBtn" class="chip chip--toggle" type="button" aria-pressed="false">
+                  Rating 4.0+
+                </button>
+                <button id="filterFastBtn" class="chip chip--toggle" type="button" aria-pressed="false">
+                  Under 30 min
+                </button>
+                <button id="filterVegBtn" class="chip chip--toggle" type="button" aria-pressed="false">
+                  Veg only
+                </button>
+                <div class="filters__spacer"></div>
+                <select id="sortSelect" class="select" aria-label="Sort">
+                  <option value="reco">Sort: Recommended</option>
+                  <option value="rating">Sort: Rating</option>
+                  <option value="time">Sort: Delivery time</option>
+                  <option value="costLow">Sort: Cost low to high</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="section">
+              <div id="restaurants" class="grid" aria-label="Restaurants"></div>
+              <div id="emptyState" class="empty" hidden>
+                <div class="empty__card">
+                  <h3 class="empty__title">No matches found</h3>
+                  <p class="empty__sub">Try a different search or clear some filters.</p>
+                  <div class="row">
+                    <button id="resetFiltersBtn" class="btn" type="button">Reset filters</button>
+                    <button id="showAllBtn" class="btn ghost" type="button">Show all</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside id="cartAside" class="content__right" aria-label="Cart">
+            <div class="card cart">
+              <div class="cart__head">
+                <h2 class="cart__title">Your cart</h2>
+                <button id="clearCartBtn" class="linkbtn" type="button">Clear</button>
+              </div>
+
+              <div id="cartLines" class="cart__lines"></div>
+
+              <div class="cart__summary">
+                <div class="cart__row">
+                  <span class="muted">Subtotal</span>
+                  <span id="subtotalText" class="mono">₹0</span>
+                </div>
+                <div class="cart__row">
+                  <span class="muted">Delivery</span>
+                  <span id="deliveryText" class="mono">₹0</span>
+                </div>
+                <div class="cart__row cart__row--total">
+                  <span>Total</span>
+                  <span id="totalText" class="mono">₹0</span>
+                </div>
+                <button id="checkoutBtn" class="btn primary cart__cta" type="button" disabled>
+                  Checkout
+                </button>
+                <p class="cart__note muted">Demo UI — no payment is collected.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <footer class="footer">
+          <span>
+            Demo page inspired by food delivery apps. Files:
+            <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+          <div>
+            <h2 id="modalTitle" class="modal__title">Restaurant</h2>
+            <p id="modalMeta" class="modal__meta muted">Menu</p>
+          </div>
+          <button id="modalCloseBtn" class="iconbtn" type="button" aria-label="Close dialog">
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <div id="modalBody" class="modal__body"></div>
+      </div>
+    </div>
 
     <script src="./script.js"></script>
   </body>
